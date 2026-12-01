@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Приоритетные краулеры РФ и международного поиска
+User-agent: Yandex
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid /
+
+User-agent: Googlebot
+Allow: /
+
+# ИИ-поисковики (GEO: ChatGPT Search, Perplexity, Claude)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://puteshestvennik-str.ru/sitemap.xml
