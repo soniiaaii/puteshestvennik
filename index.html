@@ -252,6 +252,15 @@
     .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 16px; }
     @media (min-width: 768px) { .container { padding: 0 32px; } }
 
+    /* Фикс CSS Grid против растяжения на мобильных */
+    .hero-grid > *,
+    .contacts-grid > *,
+    .trust-banner > *,
+    .benefits-grid > *,
+    .partners-strip > * {
+      min-width: 0;
+    }
+
     /* ===================== КНОПКИ ===================== */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -261,6 +270,7 @@
       transition: transform .2s var(--ease), background-color .2s, box-shadow .2s, border-color .2s, opacity .2s;
       -webkit-tap-highlight-color: transparent;
       white-space: normal;
+      max-width: 100%;
     }
     @media (min-width: 768px) { .btn { min-height: 50px; padding: 12px 24px; font-size: 15px; white-space: nowrap; } }
     .btn:hover:not(:disabled) { transform: translateY(-2px); }
@@ -364,7 +374,7 @@
     .trust-pill {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px 8px;
       padding: 7px 13px; border-radius: 999px; background: var(--white); border: 1px solid var(--line);
-      font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 14px;
+      font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 14px; max-width: 100%;
     }
     @media (min-width: 768px) { .trust-pill { font-size: 12.5px; padding: 8px 15px; margin-bottom: 18px; } }
     .award-tag { color: #B45309; font-weight: 800; }
@@ -390,8 +400,7 @@
     .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     @media (max-width: 520px) { .hero-cta-row .btn { width: 100%; } }
 
-    /* Карточки идей (без наезда тега на стрелку!) */
-    .ideas { margin: 0 0 22px; }
+    .ideas { margin: 0 0 22px; max-width: 100%; }
     .ideas-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .ideas-head::after { content: ""; flex: 1; border-top: 1.5px dashed var(--line); }
     .ideas-row { display: flex; gap: 10px; overflow-x: auto; padding: 8px 16px 14px; margin: -8px -16px -6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -399,7 +408,7 @@
     .ideas-row::-webkit-scrollbar { display: none; }
 
     .idea {
-      --r: -1.5deg; position: relative; flex: 0 0 146px; max-width: 190px; aspect-ratio: 3 / 4;
+      --r: -1.5deg; position: relative; flex: 0 0 144px; max-width: 190px; aspect-ratio: 3 / 4;
       border: 0; border-radius: 18px; padding: 12px; overflow: hidden; color: #fff; text-align: left; cursor: pointer;
       scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
       box-shadow: 0 10px 24px rgba(11,46,56,.18); transform: rotate(var(--r));
@@ -438,11 +447,12 @@
     .fact-chip span { font-size: 12.5px; color: var(--muted); }
 
     /* Талон */
-    .ticket-wrap { position: relative; }
+    .ticket-wrap { position: relative; width: 100%; }
     .quiz-card {
       position: relative; background: var(--white); border-radius: var(--radius-lg);
-      padding: 0 18px 20px; box-shadow: var(--shadow-soft); border: 1px solid var(--line);
+      padding: 0 16px 20px; box-shadow: var(--shadow-soft); border: 1px solid var(--line);
       transition: transform .45s var(--ease), box-shadow .35s var(--ease);
+      width: 100%;
     }
     @media (min-width: 768px) {
       .quiz-card { padding: 0 30px 30px; border-radius: 28px; }
@@ -453,28 +463,29 @@
     .quiz-card.is-highlighted { box-shadow: 0 0 0 4px rgba(245,154,43,.45), var(--shadow-hover); }
 
     .ticket-top {
-      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 -18px 16px; padding: 18px 18px 14px;
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 0 -16px 16px; padding: 18px 16px 14px;
       border-bottom: 2px dashed var(--line);
       background: linear-gradient(180deg, var(--sea-soft), rgba(220, 235, 234, 0));
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
-    @media (min-width: 768px) { .ticket-top { margin: 0 -30px 24px; padding: 28px 30px 22px; border-radius: 28px 28px 0 0; } }
+    @media (min-width: 768px) { .ticket-top { margin: 0 -30px 24px; padding: 28px 30px 22px; border-radius: 28px 28px 0 0; gap: 12px; } }
     .ticket-top::before, .ticket-top::after {
-      content: ""; position: absolute; bottom: -12px; width: 24px; height: 24px; border-radius: 50%;
+      content: ""; position: absolute; bottom: -11px; width: 22px; height: 22px; border-radius: 50%;
       background: var(--paper); border: 1px solid var(--line);
     }
-    .ticket-top::before { left: -13px; clip-path: inset(0 0 0 50%); }
-    .ticket-top::after { right: -13px; clip-path: inset(0 50% 0 0); }
-    .tr-end b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 5vw, 38px); letter-spacing: -.03em; color: var(--ink); line-height: 1; }
-    .tr-end span { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .ticket-top::before { left: -12px; clip-path: inset(0 0 0 50%); }
+    .ticket-top::after { right: -12px; clip-path: inset(0 50% 0 0); }
+    .tr-end { min-width: 0; }
+    .tr-end b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 5vw, 38px); letter-spacing: -.03em; color: var(--ink); line-height: 1; }
+    .tr-end span { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .tr-end:last-child { text-align: right; }
-    .tr-line { flex: 1; display: flex; align-items: center; gap: 8px; color: var(--sun); min-width: 32px; }
+    .tr-line { flex: 1; display: flex; align-items: center; gap: 6px; color: var(--sun); min-width: 28px; }
     .tr-line::before, .tr-line::after { content: ""; flex: 1; border-top: 2px dotted var(--sea); opacity: .45; }
     .flip { animation: flip .45s var(--ease); }
     @keyframes flip { from { transform: translateY(-40%) rotateX(80deg); opacity: 0; } to { transform: none; opacity: 1; } }
 
-    .quiz-card h2 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 17.5px; letter-spacing: -.02em; color: var(--ink); }
+    .quiz-card h2 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: clamp(16px, 4.2vw, 18.5px); letter-spacing: -.02em; color: var(--ink); line-height: 1.25; }
     .quiz-card .quiz-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -485,9 +496,10 @@
     .form-row-2 .field + .field { margin-top: 10px; }
     @media (min-width: 520px) { .form-row-2 .field + .field { margin-top: 0; } }
 
+    .field { min-width: 0; }
     .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
     .field input, .field select {
-      width: 100%; min-height: 45px; padding: 9px 12px; font-size: 16px;
+      width: 100%; max-width: 100%; min-height: 45px; padding: 9px 12px; font-size: 16px;
       border-radius: var(--radius-sm); border: 1.5px solid #CFDADC; background: var(--paper); color: var(--text);
       transition: border-color .2s, background-color .2s, box-shadow .2s;
     }
@@ -547,7 +559,6 @@
     .pill-btn:active { transform: scale(.95); }
     .pill-btn.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* На мобильных — свайп-карусель; на ПК/планшете — сетка */
     .destinations-grid {
       display: flex;
       overflow-x: auto;
@@ -661,7 +672,6 @@
     .trust-banner h2 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 600; letter-spacing: -.03em; font-size: clamp(20px, 3vw, 32px); line-height: 1.2; }
     .trust-banner p { margin: 0 0 18px; color: rgba(255,255,255,.84); font-size: 14.5px; max-width: 54ch; }
 
-    /* На мобильных: 1 широкая кнопка сверху + 2 равных 50/50 под ней */
     .trust-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .trust-actions .btn:first-child { grid-column: 1 / -1; }
     @media (min-width: 640px) {
@@ -684,7 +694,6 @@
     .rating-platform { margin-top: 8px; font-size: 13px; font-weight: 700; color: #fff; }
     .rating-caption { margin-top: 3px; font-size: 11.5px; color: rgba(255,255,255,.76); line-height: 1.35; }
 
-    /* Свайп-карусель отзывов на мобильном, 3 колонки на ПК */
     .reviews-grid {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px;
       padding: 4px 16px 12px; margin: 14px -16px 0; scrollbar-width: none;
@@ -742,13 +751,12 @@
     .contact-btns { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 480px) { .contact-btns { grid-template-columns: 1fr 1fr; } }
 
-    .contacts-right { display: flex; flex-direction: column; gap: 14px; }
+    .contacts-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .storefront-card {
       margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md);
       overflow: hidden; box-shadow: var(--shadow-soft); display: grid; grid-template-columns: 1fr;
     }
     @media (min-width: 560px) { .storefront-card { grid-template-columns: 200px 1fr; align-items: center; } }
-    /* На мобильных пропорция 16:10 и фокус сверху, чтобы вывеска не обрезалась! */
     .storefront-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 20%; }
     @media (min-width: 560px) { .storefront-card img { height: 150px; aspect-ratio: auto; object-position: center; } }
     .storefront-card figcaption { padding: 14px 16px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
